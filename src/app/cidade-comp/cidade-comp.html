@@ -1,0 +1,84 @@
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <h1 class="display-5 fw-bold text-primary">Cadastro de Cidades</h1>
+    <p class="text-muted">Gerencie as informações urbanas de forma simplificada</p>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0 rounded-4 p-4">
+        <h4 class="mb-4 fw-semibold">Nova Cidade</h4>
+
+        <form [formGroup]="formGroupCity">
+          <div class="mb-3">
+            <label for="inputName" class="form-label small fw-bold">Nome da Cidade</label>
+            <input formControlName="name" type="text" class="form-control form-control-lg bg-light border-0 shadow-none" id="inputName" placeholder="Ex: São Paulo" />
+          </div>
+
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label for="inputUF" class="form-label small fw-bold">UF</label>
+              <input formControlName="uf" type="text" class="form-control bg-light border-0 shadow-none" id="inputUF" maxlength="2" placeholder="SP" />
+            </div>
+            <div class="col-md-8 mb-3">
+              <label for="inputPopulation" class="form-label small fw-bold">População</label>
+              <input formControlName="population" type="number" class="form-control bg-light border-0 shadow-none" id="inputPopulation" />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="inputFundation" class="form-label small fw-bold">Ano de Fundação</label>
+            <input formControlName="fundacao" type="number" class="form-control bg-light border-0 shadow-none" id="inputFundation" />
+          </div>
+
+          <div class="mb-3">
+            <label for="inputMayor" class="form-label small fw-bold">Prefeito Atual</label>
+            <input formControlName="prefeito" type="text" class="form-control bg-light border-0 shadow-none" id="inputMayor" />
+          </div>
+
+          <div class="mb-4">
+            <label for="inputImg" class="form-label small fw-bold">URL da Imagem</label>
+            <input formControlName="img" type="url" class="form-control bg-light border-0 shadow-none" id="inputImg" placeholder="https://..." />
+          </div>
+
+          <div class="d-grid">
+            <button (click)="save()" type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm">
+               <i class="bi bi-check-circle me-2"></i>Salvar Cidade
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="row row-cols-1 row-cols-md-2 g-4">
+        <div class="col" *ngFor="let c of city">
+          <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden card-hover">
+            <div class="position-relative">
+              <img [src]="c.img" class="card-img-top" style="height: 180px; object-fit: cover;" alt="{{ c.name }}" />
+              <span class="position-absolute top-0 end-0 m-3 badge rounded-pill bg-dark opacity-75">{{ c.uf }}</span>
+            </div>
+
+            <div class="card-body p-4">
+              <h5 class="card-title fw-bold mb-1">{{ c.name }}</h5>
+              <p class="text-muted small mb-3">Fundada em: {{ c.fundacao }}</p>
+
+              <hr class="my-3 opacity-10">
+
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="text-muted x-small text-uppercase fw-bold" style="font-size: 0.7rem;">Prefeito</div>
+                  <div class="fw-semibold text-secondary">{{ c.prefeito }}</div>
+                </div>
+                <div class="text-end">
+                  <div class="text-muted x-small text-uppercase fw-bold" style="font-size: 0.7rem;">População</div>
+                  <div class="fw-semibold text-primary">{{ c.population | number }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
